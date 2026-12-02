@@ -48,8 +48,8 @@ Health check: `GET /healthz` returns `ok`.
 ## Build and run (homeserver)
 
 ```sh
-docker build -t filedock:0.2.0 .        # also runs `go test ./...`
-docker run --rm -p 8080:8080 -v filedock-data:/data filedock:0.2.0
+docker build -t filedock:1.2.0 .        # also runs `go test ./...`
+docker run --rm -p 8080:8080 -v filedock-data:/data filedock:1.2.0
 ```
 
 Without Docker (Go 1.25+): `go test ./... && go run .` with `DATA_DIR=./data` (create the folder first).
