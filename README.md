@@ -34,6 +34,8 @@ delete files and folders from the browser. Single Go binary (stdlib only) with a
   uploads abandoned without an abort (closed tab) stay there until the next restart.
 - Upload state is in memory: run a single replica, and a pod restart cancels running uploads.
 - Created folders, moves, deletes and completed uploads are logged (paths only).
+- Every response is sent with `Cache-Control: private, no-cache`, so Cloudflare never caches the
+  app and a new image is never shown with an old cached `style.css`/`app.js`.
 
 ## Configuration
 

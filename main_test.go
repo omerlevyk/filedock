@@ -267,6 +267,20 @@ func TestRejectsBadPaths(t *testing.T) {
 	}
 }
 
+func TestStaticAssetsNotCached(t *testing.T) {
+	ts, _ := newTestServer(t)
+	for _, p := range []string{"/", "/style.css", "/app.js"} {
+		res, err := ts.Client().Get(ts.URL + p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != http.StatusOK || res.Header.Get("Cache-Control") != "private, no-cache" {
+			t.Errorf("%s: status %d, Cache-Control %q", p, res.StatusCode, res.Header.Get("Cache-Control"))
+		}
+	}
+}
+
 func TestCrossOriginBlocked(t *testing.T) {
 	ts, _ := newTestServer(t)
 	req, _ := http.NewRequest(http.MethodPost, ts.URL+"/api/mkdir", strings.NewReader(`{"path":"x"}`))
