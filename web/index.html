@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filedock</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Filedock</h1>
+    <div class="toolbar">
+      <button id="mkdir" type="button">New folder</button>
+      <label class="button">Upload files<input id="picker" type="file" multiple hidden></label>
+    </div>
+  </header>
+  <nav id="crumbs"></nav>
+  <ul id="uploads"></ul>
+  <table>
+    <thead><tr><th>Name</th><th>Size</th><th>Modified</th><th></th></tr></thead>
+    <tbody id="files"></tbody>
+  </table>
+  <p class="hint">Drop files anywhere on the page to upload them to this folder.</p>
+</body>
+</html>
