@@ -8,19 +8,49 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Filedock</h1>
-    <div class="toolbar">
-      <button id="mkdir" type="button">New folder</button>
-      <label class="button">Upload files<input id="picker" type="file" multiple hidden></label>
-    </div>
-  </header>
-  <nav id="crumbs"></nav>
-  <ul id="uploads"></ul>
-  <table>
-    <thead><tr><th>Name</th><th>Size</th><th>Modified</th><th></th></tr></thead>
-    <tbody id="files"></tbody>
-  </table>
-  <p class="hint">Drop files anywhere on the page to upload them to this folder.</p>
+  <main class="app">
+    <section class="card upload">
+      <h1>Filedock</h1>
+      <p class="sub">Resumable uploads and file management</p>
+
+      <span class="field">Destination</span>
+      <div id="dest" class="dest"></div>
+
+      <span class="field">Files</span>
+      <div id="drop" class="drop" tabindex="0" role="button">
+        <strong>Drop files or folders here</strong>
+        <span>or click to choose files</span>
+      </div>
+      <input id="pickFiles" type="file" multiple hidden>
+      <input id="pickFolder" type="file" webkitdirectory multiple hidden>
+      <button id="folderBtn" class="btn ghost wide" type="button">Choose a folder (with everything in it)</button>
+      <ul id="queue" class="queue" hidden></ul>
+
+      <button id="uploadBtn" class="btn primary wide" type="button" disabled>Choose files to upload</button>
+
+      <div id="progress" class="progress" hidden>
+        <div class="bar"><div id="fill" class="fill"></div></div>
+        <div id="ptext" class="ptext"></div>
+      </div>
+      <div id="status" class="status" hidden></div>
+    </section>
+
+    <section class="card browser">
+      <header class="bhead">
+        <nav id="crumbs" class="crumbs"></nav>
+        <div class="tools">
+          <button id="mkdirBtn" class="btn ghost" type="button">New folder</button>
+          <button id="renameBtn" class="btn ghost" type="button" disabled>Rename</button>
+          <button id="moveBtn" class="btn ghost" type="button" disabled>Move</button>
+          <button id="deleteBtn" class="btn danger" type="button" disabled>Delete</button>
+          <button id="refreshBtn" class="btn ghost" type="button">Refresh</button>
+        </div>
+      </header>
+      <div id="list" class="list"></div>
+      <p class="hint">Click a folder to open it, click a file to download it. Uploads go to the folder
+        you are viewing. Drop files or folders on the list, or on a folder row to upload into that folder.
+        Tick items to rename, move or delete them.</p>
+    </section>
+  </main>
 </body>
 </html>
